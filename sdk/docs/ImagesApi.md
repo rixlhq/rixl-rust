@@ -8,6 +8,7 @@ Method | HTTP request | Description
 [**delete_image**](ImagesApi.md#delete_image) | **DELETE** /media/v1/projects/{project_id}/images/{image_id} | DeleteImage
 [**get_image**](ImagesApi.md#get_image) | **GET** /media/v1/images/{image_id} | GetImage
 [**list_images**](ImagesApi.md#list_images) | **GET** /media/v1/projects/{project_id}/images | ListImages
+[**renew_image_upload**](ImagesApi.md#renew_image_upload) | **POST** /media/v1/projects/{project_id}/images/{image_id}/upload/renew | RenewImageUpload
 [**update_image_visibility**](ImagesApi.md#update_image_visibility) | **PATCH** /media/v1/projects/{project_id}/images/{image_id}/visibility | UpdateImageVisibility
 
 
@@ -117,6 +118,37 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::ImagesV1ListImagesResponse**](images.v1.ListImagesResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## renew_image_upload
+
+> models::ImagesV1ImageUpload renew_image_upload(project_id, image_id)
+RenewImageUpload
+
+RenewImageUpload issues a new upload URL for an image whose earlier URL  expired or was interrupted. The image and object key are unchanged.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**project_id** | **String** |  | [required] |
+**image_id** | **String** |  | [required] |
+
+### Return type
+
+[**models::ImagesV1ImageUpload**](images.v1.ImageUpload.md)
 
 ### Authorization
 

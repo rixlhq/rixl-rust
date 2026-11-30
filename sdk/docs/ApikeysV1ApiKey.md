@@ -15,6 +15,9 @@ Name | Type | Description | Notes
 **secret** | Option<**String**> |  | [optional]
 **policy_ids** | Option<**Vec<String>**> |  | [optional]
 **permissions** | Option<**Vec<String>**> |  | [optional]
+**previous_secret_expires_at** | Option<**chrono::DateTime<chrono::FixedOffset>**> | When the previous secret stops working. Unset unless a staged rotation overlap is active. | [optional]
+**secret_rotated_at** | Option<**chrono::DateTime<chrono::FixedOffset>**> | When the current secret was issued by a rotation. Unset if the key was never rotated. | [optional]
+**secret_state** | Option<[**models::ApikeysV1SecretState**](ApikeysV1SecretState.md)> | Whether only the current secret is valid, or the previous secret is also valid until previous_secret_expires_at. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

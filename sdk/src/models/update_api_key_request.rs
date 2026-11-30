@@ -22,6 +22,9 @@ pub struct UpdateApiKeyRequest {
     pub policy_ids: Option<Vec<String>>,
     #[serde(rename = "replace_policies", skip_serializing_if = "Option::is_none")]
     pub replace_policies: Option<bool>,
+    /// Stop accepting the previous secret now instead of at its overlap deadline. No-op when no overlap is active.
+    #[serde(rename = "retire_previous_secret", skip_serializing_if = "Option::is_none")]
+    pub retire_previous_secret: Option<bool>,
 }
 
 impl UpdateApiKeyRequest {
@@ -31,6 +34,7 @@ impl UpdateApiKeyRequest {
             expiring_at: None,
             policy_ids: None,
             replace_policies: None,
+            retire_previous_secret: None,
         }
     }
 }

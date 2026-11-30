@@ -11,6 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// VideosV1VideoUpload : VideoUpload carries the upload URLs for a video and its poster. On renewal a  URL is empty when that object has already been received.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct VideosV1VideoUpload {
     #[serde(rename = "video_id", skip_serializing_if = "Option::is_none")]
@@ -27,6 +28,7 @@ pub struct VideosV1VideoUpload {
 }
 
 impl VideosV1VideoUpload {
+    /// VideoUpload carries the upload URLs for a video and its poster. On renewal a  URL is empty when that object has already been received.
     pub fn new() -> VideosV1VideoUpload {
         VideosV1VideoUpload {
             video_id: None,

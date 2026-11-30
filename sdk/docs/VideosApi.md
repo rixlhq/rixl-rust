@@ -8,6 +8,7 @@ Method | HTTP request | Description
 [**delete_video**](VideosApi.md#delete_video) | **DELETE** /media/v1/projects/{project_id}/videos/{video_id} | DeleteVideo
 [**get_video**](VideosApi.md#get_video) | **GET** /media/v1/videos/{video_id} | GetVideo
 [**list_videos**](VideosApi.md#list_videos) | **GET** /media/v1/projects/{project_id}/videos | ListVideos
+[**renew_video_upload**](VideosApi.md#renew_video_upload) | **POST** /media/v1/projects/{project_id}/videos/{video_id}/upload/renew | RenewVideoUpload
 [**update_video_visibility**](VideosApi.md#update_video_visibility) | **PATCH** /media/v1/projects/{project_id}/videos/{video_id}/visibility | UpdateVideoVisibility
 
 
@@ -118,6 +119,37 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::VideosV1ListVideosResponse**](videos.v1.ListVideosResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## renew_video_upload
+
+> models::VideosV1VideoUpload renew_video_upload(project_id, video_id)
+RenewVideoUpload
+
+RenewVideoUpload issues new upload URLs for a video whose earlier URLs  expired or were interrupted. The video, poster and object keys are unchanged.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**project_id** | **String** |  | [required] |
+**video_id** | **String** |  | [required] |
+
+### Return type
+
+[**models::VideosV1VideoUpload**](videos.v1.VideoUpload.md)
 
 ### Authorization
 

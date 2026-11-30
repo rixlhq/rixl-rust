@@ -25,6 +25,12 @@ pub struct VideosV1Subtitle {
     pub label: Option<String>,
     #[serde(rename = "vtt_path", skip_serializing_if = "Option::is_none")]
     pub vtt_path: Option<String>,
+    #[serde(rename = "has_word_timing", skip_serializing_if = "Option::is_none")]
+    pub has_word_timing: Option<bool>,
+    #[serde(rename = "words_path", skip_serializing_if = "Option::is_none")]
+    pub words_path: Option<String>,
+    #[serde(rename = "karaoke_vtt_path", skip_serializing_if = "Option::is_none")]
+    pub karaoke_vtt_path: Option<String>,
 }
 
 impl VideosV1Subtitle {
@@ -36,6 +42,9 @@ impl VideosV1Subtitle {
             format: None,
             label: None,
             vtt_path: None,
+            has_word_timing: None,
+            words_path: None,
+            karaoke_vtt_path: None,
         }
     }
 }

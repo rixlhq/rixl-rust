@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **stripe_product_id** | Option<**String**> |  | [optional]
 **active** | Option<**bool**> |  | [optional]
 **is_public** | Option<**bool**> |  | [optional]
+**entitlements** | Option<[**models::BillingV1PlanEntitlements**](BillingV1PlanEntitlements.md)> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

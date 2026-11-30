@@ -15,6 +15,7 @@ Method | HTTP request | Description
 [**list_posts2**](PostsApi.md#list_posts2) | **GET** /posts/v1/projects/{project_id}/feeds/{feed_id}/posts/creators/{creator_id} | ListPosts
 [**list_posts3**](PostsApi.md#list_posts3) | **GET** /posts/v1/feeds/{feed_id} | ListPosts
 [**list_posts4**](PostsApi.md#list_posts4) | **GET** /posts/v1/feeds/{feed_id}/creators/{creator_id} | ListPosts
+[**renew_post_upload**](PostsApi.md#renew_post_upload) | **POST** /posts/v1/projects/{project_id}/posts/{post_id}/upload/renew | RenewPostUpload
 
 
 
@@ -343,6 +344,37 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::PostsV1ListPostsResponse**](posts.v1.ListPostsResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## renew_post_upload
+
+> models::PostsV1PostUpload renew_post_upload(project_id, post_id)
+RenewPostUpload
+
+RenewPostUpload issues new upload URLs for a post whose earlier URLs  expired or were interrupted. The post, its media and object keys are unchanged.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**project_id** | **String** |  | [required] |
+**post_id** | **String** |  | [required] |
+
+### Return type
+
+[**models::PostsV1PostUpload**](posts.v1.PostUpload.md)
 
 ### Authorization
 

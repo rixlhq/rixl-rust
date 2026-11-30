@@ -11,19 +11,29 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// ApikeysV1RotateApiKeyRequest : An empty body replaces the secret immediately and every earlier secret stops  working. overlap_seconds stages the rotation instead: the current secret keeps  working until the deadline, and staging again while an overlap is active fails.  replace_pending reissues the new secret during an active overlap without  moving or extending the previous secret's deadline. rotate_api_key.single_mode // overlap_seconds and replace_pending are mutually exclusive 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ApikeysV1RotateApiKeyRequest {
     #[serde(rename = "org_id", skip_serializing_if = "Option::is_none")]
     pub org_id: Option<String>,
     #[serde(rename = "key_id")]
     pub key_id: String,
+    /// Stage the rotation: keep the current secret working for this many seconds (300 to 604800). Rejected while an overlap is already active. Omit to replace the secret immediately.
+    #[serde(rename = "overlap_seconds", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub overlap_seconds: Option<Option<i32>>,
+    /// During an active overlap, replace the new secret with a fresh one. The previous secret and its deadline are unchanged.
+    #[serde(rename = "replace_pending", skip_serializing_if = "Option::is_none")]
+    pub replace_pending: Option<bool>,
 }
 
 impl ApikeysV1RotateApiKeyRequest {
+    /// An empty body replaces the secret immediately and every earlier secret stops  working. overlap_seconds stages the rotation instead: the current secret keeps  working until the deadline, and staging again while an overlap is active fails.  replace_pending reissues the new secret during an active overlap without  moving or extending the previous secret's deadline. rotate_api_key.single_mode // overlap_seconds and replace_pending are mutually exclusive 
     pub fn new(key_id: String) -> ApikeysV1RotateApiKeyRequest {
         ApikeysV1RotateApiKeyRequest {
             org_id: None,
             key_id,
+            overlap_seconds: None,
+            replace_pending: None,
         }
     }
 }

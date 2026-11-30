@@ -42,6 +42,8 @@ pub struct BillingV1Plan {
     pub active: Option<bool>,
     #[serde(rename = "is_public", skip_serializing_if = "Option::is_none")]
     pub is_public: Option<bool>,
+    #[serde(rename = "entitlements", skip_serializing_if = "Option::is_none")]
+    pub entitlements: Option<Box<models::BillingV1PlanEntitlements>>,
 }
 
 impl BillingV1Plan {
@@ -61,6 +63,7 @@ impl BillingV1Plan {
             stripe_product_id: None,
             active: None,
             is_public: None,
+            entitlements: None,
         }
     }
 }

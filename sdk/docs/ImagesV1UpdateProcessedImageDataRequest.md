@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **height** | Option<**i32**> |  | [optional]
 **size** | Option<**String**> |  | [optional]
 **format** | Option<**String**> |  | [optional]
+**s3_path** | Option<**String**> | Key of the processed object. When set, the file is moved to it. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

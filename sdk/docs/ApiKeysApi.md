@@ -102,7 +102,7 @@ Name | Type | Description  | Required | Notes
 
 ## rotate_api_key
 
-> models::ApikeysV1RotateApiKeyResponse rotate_api_key(org_id, key_id)
+> models::ApikeysV1RotateApiKeyResponse rotate_api_key(org_id, key_id, rotate_api_key_request)
 RotateApiKey
 
 ### Parameters
@@ -112,6 +112,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **org_id** | **String** |  | [required] |
 **key_id** | **String** |  | [required] |
+**rotate_api_key_request** | [**RotateApiKeyRequest**](RotateApiKeyRequest.md) |  | [required] |
 
 ### Return type
 
@@ -123,7 +124,7 @@ Name | Type | Description  | Required | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

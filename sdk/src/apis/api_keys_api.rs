@@ -85,7 +85,8 @@ pub struct ListApiKeysParams {
 #[derive(Clone, Debug, ::bon::Builder)]
 pub struct RotateApiKeyParams {
     pub org_id: String,
-    pub key_id: String
+    pub key_id: String,
+    pub rotate_api_key_request: models::RotateApiKeyRequest
 }
 
 /// struct for passing parameters to the method [`ApiKeysApi::update_api_key`]
@@ -277,6 +278,7 @@ impl ApiKeysApi for ApiKeysApiClient {
         let RotateApiKeyParams {
             org_id,
             key_id,
+            rotate_api_key_request,
         } = params;
         
 
@@ -301,6 +303,7 @@ impl ApiKeysApi for ApiKeysApiClient {
         if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
             local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
         };
+        local_var_req_builder = local_var_req_builder.json(&rotate_api_key_request);
 
         let local_var_req = local_var_req_builder.build()?;
         let local_var_resp = local_var_client.execute(local_var_req).await?;

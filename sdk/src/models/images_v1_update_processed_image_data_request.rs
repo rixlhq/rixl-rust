@@ -25,6 +25,9 @@ pub struct ImagesV1UpdateProcessedImageDataRequest {
     pub size: Option<String>,
     #[serde(rename = "format", skip_serializing_if = "Option::is_none")]
     pub format: Option<String>,
+    /// Key of the processed object. When set, the file is moved to it.
+    #[serde(rename = "s3_path", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub s3_path: Option<Option<String>>,
 }
 
 impl ImagesV1UpdateProcessedImageDataRequest {
@@ -36,6 +39,7 @@ impl ImagesV1UpdateProcessedImageDataRequest {
             height: None,
             size: None,
             format: None,
+            s3_path: None,
         }
     }
 }

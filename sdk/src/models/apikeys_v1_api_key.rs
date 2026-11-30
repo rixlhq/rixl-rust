@@ -38,6 +38,15 @@ pub struct ApikeysV1ApiKey {
     pub policy_ids: Option<Vec<String>>,
     #[serde(rename = "permissions", skip_serializing_if = "Option::is_none")]
     pub permissions: Option<Vec<String>>,
+    /// When the previous secret stops working. Unset unless a staged rotation overlap is active.
+    #[serde(rename = "previous_secret_expires_at", skip_serializing_if = "Option::is_none")]
+    pub previous_secret_expires_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    /// When the current secret was issued by a rotation. Unset if the key was never rotated.
+    #[serde(rename = "secret_rotated_at", skip_serializing_if = "Option::is_none")]
+    pub secret_rotated_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    /// Whether only the current secret is valid, or the previous secret is also valid until previous_secret_expires_at.
+    #[serde(rename = "secret_state", skip_serializing_if = "Option::is_none")]
+    pub secret_state: Option<models::ApikeysV1SecretState>,
 }
 
 impl ApikeysV1ApiKey {
@@ -54,6 +63,9 @@ impl ApikeysV1ApiKey {
             secret: None,
             policy_ids: None,
             permissions: None,
+            previous_secret_expires_at: None,
+            secret_rotated_at: None,
+            secret_state: None,
         }
     }
 }
