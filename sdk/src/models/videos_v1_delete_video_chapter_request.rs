@@ -19,6 +19,9 @@ pub struct VideosV1DeleteVideoChapterRequest {
     pub video_id: Option<String>,
     #[serde(rename = "start_time_sec", skip_serializing_if = "Option::is_none")]
     pub start_time_sec: Option<String>,
+    /// Revision the edit was based on. If the chapters have changed since, the request fails with ABORTED (HTTP 409) and the current chapters in the error details. Omit to apply the edit to the latest chapters.
+    #[serde(rename = "expected_revision", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub expected_revision: Option<Option<String>>,
 }
 
 impl VideosV1DeleteVideoChapterRequest {
@@ -27,6 +30,7 @@ impl VideosV1DeleteVideoChapterRequest {
             project_id: None,
             video_id: None,
             start_time_sec: None,
+            expected_revision: None,
         }
     }
 }

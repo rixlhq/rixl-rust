@@ -13,7 +13,7 @@ Method | HTTP request | Description
 
 ## delete_video_chapter
 
-> models::VideosV1VideoChapters delete_video_chapter(project_id, video_id, start_time_sec)
+> models::VideosV1VideoChapters delete_video_chapter(project_id, video_id, start_time_sec, expected_revision)
 DeleteVideoChapter
 
 ### Parameters
@@ -24,6 +24,7 @@ Name | Type | Description  | Required | Notes
 **project_id** | **String** |  | [required] |
 **video_id** | **String** |  | [required] |
 **start_time_sec** | **String** |  | [required] |
+**expected_revision** | Option<**String**> | Revision the edit was based on. If the chapters have changed since, the request fails with ABORTED (HTTP 409) and the current chapters in the error details. Omit to apply the edit to the latest chapters. |  |
 
 ### Return type
 
@@ -102,7 +103,7 @@ Name | Type | Description  | Required | Notes
 
 ## update_video_chapters2
 
-> models::VideosV1VideoChapters update_video_chapters2(project_id, video_id, chapters_title, chapters_start_time_sec)
+> models::VideosV1VideoChapters update_video_chapters2(project_id, video_id, chapters_title, chapters_start_time_sec, expected_revision)
 UpdateVideoChapters
 
 ### Parameters
@@ -114,6 +115,7 @@ Name | Type | Description  | Required | Notes
 **video_id** | **String** |  | [required] |
 **chapters_title** | Option<**String**> |  |  |
 **chapters_start_time_sec** | Option<**f64**> |  |  |
+**expected_revision** | Option<**String**> | Revision the edit was based on. If the chapters have changed since, the request fails with ABORTED (HTTP 409) and the current chapters in the error details. Omit to apply the edit to the latest chapters. |  |
 
 ### Return type
 

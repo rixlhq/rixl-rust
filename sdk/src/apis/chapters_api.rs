@@ -57,7 +57,9 @@ impl ChaptersApiClient {
 pub struct DeleteVideoChapterParams {
     pub project_id: String,
     pub video_id: String,
-    pub start_time_sec: String
+    pub start_time_sec: String,
+    /// Revision the edit was based on. If the chapters have changed since, the request fails with ABORTED (HTTP 409) and the current chapters in the error details. Omit to apply the edit to the latest chapters.
+    pub expected_revision: Option<String>
 }
 
 /// struct for passing parameters to the method [`ChaptersApi::get_video_chapters`]
@@ -81,7 +83,9 @@ pub struct UpdateVideoChapters2Params {
     pub project_id: String,
     pub video_id: String,
     pub chapters_title: Option<String>,
-    pub chapters_start_time_sec: Option<f64>
+    pub chapters_start_time_sec: Option<f64>,
+    /// Revision the edit was based on. If the chapters have changed since, the request fails with ABORTED (HTTP 409) and the current chapters in the error details. Omit to apply the edit to the latest chapters.
+    pub expected_revision: Option<String>
 }
 
 
@@ -93,6 +97,7 @@ impl ChaptersApi for ChaptersApiClient {
             project_id,
             video_id,
             start_time_sec,
+            expected_revision,
         } = params;
         
 
@@ -103,6 +108,9 @@ impl ChaptersApi for ChaptersApiClient {
         let local_var_uri_str = format!("{}/media/v1/projects/{project_id}/videos/{video_id}/chapters/{start_time_sec}", local_var_configuration.base_path, project_id=crate::apis::urlencode(project_id), video_id=crate::apis::urlencode(video_id), start_time_sec=crate::apis::urlencode(start_time_sec));
         let mut local_var_req_builder = local_var_client.request(reqwest::Method::DELETE, local_var_uri_str.as_str());
 
+        if let Some(ref param_value) = expected_revision {
+            local_var_req_builder = local_var_req_builder.query(&[("expected_revision", &param_value.to_string())]);
+        }
         if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
             local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
         }
@@ -262,6 +270,7 @@ impl ChaptersApi for ChaptersApiClient {
             video_id,
             chapters_title,
             chapters_start_time_sec,
+            expected_revision,
         } = params;
         
 
@@ -277,6 +286,9 @@ impl ChaptersApi for ChaptersApiClient {
         }
         if let Some(ref param_value) = chapters_start_time_sec {
             local_var_req_builder = local_var_req_builder.query(&[("chapters.start_time_sec", &param_value.to_string())]);
+        }
+        if let Some(ref param_value) = expected_revision {
+            local_var_req_builder = local_var_req_builder.query(&[("expected_revision", &param_value.to_string())]);
         }
         if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
             local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());

@@ -15,12 +15,16 @@ use serde::{Deserialize, Serialize};
 pub struct UpdateVideoChaptersRequest {
     #[serde(rename = "chapters", skip_serializing_if = "Option::is_none")]
     pub chapters: Option<Vec<models::VideosV1Chapter>>,
+    /// Revision the edit was based on. If the chapters have changed since, the request fails with ABORTED (HTTP 409) and the current chapters in the error details. Omit to apply the edit to the latest chapters.
+    #[serde(rename = "expected_revision", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub expected_revision: Option<Option<String>>,
 }
 
 impl UpdateVideoChaptersRequest {
     pub fn new() -> UpdateVideoChaptersRequest {
         UpdateVideoChaptersRequest {
             chapters: None,
+            expected_revision: None,
         }
     }
 }

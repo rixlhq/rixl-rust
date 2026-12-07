@@ -17,6 +17,9 @@ pub struct VideosV1VideoChapters {
     pub video_id: Option<String>,
     #[serde(rename = "chapters", skip_serializing_if = "Option::is_none")]
     pub chapters: Option<Vec<models::VideosV1Chapter>>,
+    /// Revision of the chapter list. Send it back as expected_revision on the next edit to reject the edit if someone else changed the chapters first.
+    #[serde(rename = "revision", skip_serializing_if = "Option::is_none")]
+    pub revision: Option<String>,
 }
 
 impl VideosV1VideoChapters {
@@ -24,6 +27,7 @@ impl VideosV1VideoChapters {
         VideosV1VideoChapters {
             video_id: None,
             chapters: None,
+            revision: None,
         }
     }
 }
