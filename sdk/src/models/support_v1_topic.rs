@@ -27,6 +27,8 @@ pub struct SupportV1Topic {
     pub resolution_url: Option<String>,
     #[serde(rename = "sort_order", skip_serializing_if = "Option::is_none")]
     pub sort_order: Option<i32>,
+    #[serde(rename = "essential", skip_serializing_if = "Option::is_none")]
+    pub essential: Option<bool>,
 }
 
 impl SupportV1Topic {
@@ -39,6 +41,7 @@ impl SupportV1Topic {
             description: None,
             resolution_url: None,
             sort_order: None,
+            essential: None,
         }
     }
 }
