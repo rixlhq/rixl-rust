@@ -32,10 +32,13 @@ pub struct VideosV1Video {
     pub hdr: Option<bool>,
     #[serde(rename = "visibility", skip_serializing_if = "Option::is_none")]
     pub visibility: Option<models::CommonV1Visibility>,
+    /// file.url is the HLS master; dash_url is the DASH manifest over the same segments.
     #[serde(rename = "file", skip_serializing_if = "Option::is_none")]
     pub file: Option<Box<models::CommonV1File>>,
     #[serde(rename = "poster", skip_serializing_if = "Option::is_none")]
     pub poster: Option<Box<models::ImagesV1Image>>,
+    #[serde(rename = "dash_url", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub dash_url: Option<Option<String>>,
 }
 
 impl VideosV1Video {
@@ -52,6 +55,7 @@ impl VideosV1Video {
             visibility: None,
             file: None,
             poster: None,
+            dash_url: None,
         }
     }
 }

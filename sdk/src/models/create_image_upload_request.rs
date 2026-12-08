@@ -17,6 +17,9 @@ pub struct CreateImageUploadRequest {
     pub org_id: Option<String>,
     #[serde(rename = "name", skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+    /// Exact byte size of the image. When set, the upload URL only accepts a body of this length. Images are limited to 50 MiB; larger values are rejected with INVALID_ARGUMENT, and stored objects over the limit are deleted and the upload marked failed.
+    #[serde(rename = "size", skip_serializing_if = "Option::is_none")]
+    pub size: Option<String>,
 }
 
 impl CreateImageUploadRequest {
@@ -24,6 +27,7 @@ impl CreateImageUploadRequest {
         CreateImageUploadRequest {
             org_id: None,
             name: None,
+            size: None,
         }
     }
 }

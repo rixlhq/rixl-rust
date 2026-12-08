@@ -15,12 +15,16 @@ use serde::{Deserialize, Serialize};
 pub struct ImagesV1MarkImageFailedRequest {
     #[serde(rename = "file_id", skip_serializing_if = "Option::is_none")]
     pub file_id: Option<String>,
+    /// Why the processor rejected the image, e.g. \"SVG_REJECTED: active_element\".
+    #[serde(rename = "reason", default, with = "::serde_with::rust::double_option", skip_serializing_if = "Option::is_none")]
+    pub reason: Option<Option<String>>,
 }
 
 impl ImagesV1MarkImageFailedRequest {
     pub fn new() -> ImagesV1MarkImageFailedRequest {
         ImagesV1MarkImageFailedRequest {
             file_id: None,
+            reason: None,
         }
     }
 }

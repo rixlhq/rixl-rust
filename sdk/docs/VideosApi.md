@@ -9,6 +9,7 @@ Method | HTTP request | Description
 [**get_video**](VideosApi.md#get_video) | **GET** /media/v1/videos/{video_id} | GetVideo
 [**list_videos**](VideosApi.md#list_videos) | **GET** /media/v1/projects/{project_id}/videos | ListVideos
 [**renew_video_upload**](VideosApi.md#renew_video_upload) | **POST** /media/v1/projects/{project_id}/videos/{video_id}/upload/renew | RenewVideoUpload
+[**set_video_poster_from_frame**](VideosApi.md#set_video_poster_from_frame) | **POST** /media/v1/projects/{project_id}/videos/{video_id}/poster/frame | SetVideoPosterFromFrame
 [**update_video_visibility**](VideosApi.md#update_video_visibility) | **PATCH** /media/v1/projects/{project_id}/videos/{video_id}/visibility | UpdateVideoVisibility
 
 
@@ -158,6 +159,38 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## set_video_poster_from_frame
+
+> models::VideosV1PosterFrameRequest set_video_poster_from_frame(project_id, video_id, set_video_poster_from_frame_request)
+SetVideoPosterFromFrame
+
+Queues a frame grab at timestamp_seconds that replaces the poster once the video  processor completes it. A newer request for the same video supersedes a pending one.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**project_id** | **String** |  | [required] |
+**video_id** | **String** |  | [required] |
+**set_video_poster_from_frame_request** | [**SetVideoPosterFromFrameRequest**](SetVideoPosterFromFrameRequest.md) |  | [required] |
+
+### Return type
+
+[**models::VideosV1PosterFrameRequest**](videos.v1.PosterFrameRequest.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

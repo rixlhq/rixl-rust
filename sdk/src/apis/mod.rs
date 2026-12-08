@@ -114,6 +114,7 @@ impl From<&str> for ContentType {
 pub mod api_keys_api;
 pub mod access_policies_api;
 pub mod audio_tracks_api;
+pub mod batch_uploads_api;
 pub mod blog_api;
 pub mod chapters_api;
 pub mod client_credentials_api;
@@ -163,6 +164,7 @@ pub trait Api {
     fn api_keys_api(&self) -> &dyn api_keys_api::ApiKeysApi;
     fn access_policies_api(&self) -> &dyn access_policies_api::AccessPoliciesApi;
     fn audio_tracks_api(&self) -> &dyn audio_tracks_api::AudioTracksApi;
+    fn batch_uploads_api(&self) -> &dyn batch_uploads_api::BatchUploadsApi;
     fn blog_api(&self) -> &dyn blog_api::BlogApi;
     fn chapters_api(&self) -> &dyn chapters_api::ChaptersApi;
     fn client_credentials_api(&self) -> &dyn client_credentials_api::ClientCredentialsApi;
@@ -209,6 +211,7 @@ pub struct ApiClient {
     api_keys_api: Box<dyn api_keys_api::ApiKeysApi>,
     access_policies_api: Box<dyn access_policies_api::AccessPoliciesApi>,
     audio_tracks_api: Box<dyn audio_tracks_api::AudioTracksApi>,
+    batch_uploads_api: Box<dyn batch_uploads_api::BatchUploadsApi>,
     blog_api: Box<dyn blog_api::BlogApi>,
     chapters_api: Box<dyn chapters_api::ChaptersApi>,
     client_credentials_api: Box<dyn client_credentials_api::ClientCredentialsApi>,
@@ -257,6 +260,7 @@ impl ApiClient {
             api_keys_api: Box::new(api_keys_api::ApiKeysApiClient::new(configuration.clone())),
             access_policies_api: Box::new(access_policies_api::AccessPoliciesApiClient::new(configuration.clone())),
             audio_tracks_api: Box::new(audio_tracks_api::AudioTracksApiClient::new(configuration.clone())),
+            batch_uploads_api: Box::new(batch_uploads_api::BatchUploadsApiClient::new(configuration.clone())),
             blog_api: Box::new(blog_api::BlogApiClient::new(configuration.clone())),
             chapters_api: Box::new(chapters_api::ChaptersApiClient::new(configuration.clone())),
             client_credentials_api: Box::new(client_credentials_api::ClientCredentialsApiClient::new(configuration.clone())),
@@ -310,6 +314,9 @@ impl Api for ApiClient {
     }
     fn audio_tracks_api(&self) -> &dyn audio_tracks_api::AudioTracksApi {
         self.audio_tracks_api.as_ref()
+    }
+    fn batch_uploads_api(&self) -> &dyn batch_uploads_api::BatchUploadsApi {
+        self.batch_uploads_api.as_ref()
     }
     fn blog_api(&self) -> &dyn blog_api::BlogApi {
         self.blog_api.as_ref()

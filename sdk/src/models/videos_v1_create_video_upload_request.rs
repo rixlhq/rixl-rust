@@ -21,6 +21,12 @@ pub struct VideosV1CreateVideoUploadRequest {
     pub name: Option<String>,
     #[serde(rename = "video_quality", skip_serializing_if = "Option::is_none")]
     pub video_quality: Option<models::CommonV1VideoQuality>,
+    /// Exact byte size of the video. When set, the upload URL only accepts a body of this length. Videos are limited to 5,000,000,000 bytes; larger values are rejected with INVALID_ARGUMENT, and stored objects over the limit are deleted and the upload marked failed.
+    #[serde(rename = "size", skip_serializing_if = "Option::is_none")]
+    pub size: Option<String>,
+    /// Exact byte size of the poster image. When set, the poster upload URL only accepts a body of this length. Posters are limited to 50 MiB; larger values are rejected with INVALID_ARGUMENT.
+    #[serde(rename = "poster_size", skip_serializing_if = "Option::is_none")]
+    pub poster_size: Option<String>,
 }
 
 impl VideosV1CreateVideoUploadRequest {
@@ -30,6 +36,8 @@ impl VideosV1CreateVideoUploadRequest {
             org_id: None,
             name: None,
             video_quality: None,
+            size: None,
+            poster_size: None,
         }
     }
 }

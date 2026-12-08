@@ -31,6 +31,9 @@ pub struct ProjectV1Project {
     /// A point in time in RFC 3339 format, with up to nanosecond precision. Output uses UTC (`Z`); input may use an offset from UTC.
     #[serde(rename = "updated_at", skip_serializing_if = "Option::is_none")]
     pub updated_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    /// Ownership and activation state of custom_domain; unset when no domain is configured.
+    #[serde(rename = "custom_domain_status", skip_serializing_if = "Option::is_none")]
+    pub custom_domain_status: Option<Box<models::ProjectV1CustomDomainStatus>>,
 }
 
 impl ProjectV1Project {
@@ -44,6 +47,7 @@ impl ProjectV1Project {
             custom_domain: None,
             created_at: None,
             updated_at: None,
+            custom_domain_status: None,
         }
     }
 }

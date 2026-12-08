@@ -45,6 +45,11 @@ pub trait VideosApi: Send + Sync {
     /// RenewVideoUpload issues new upload URLs for a video whose earlier URLs  expired or were interrupted. The video, poster and object keys are unchanged.
     async fn renew_video_upload(&self,  params: RenewVideoUploadParams ) -> Result<models::VideosV1VideoUpload, Error<RenewVideoUploadError>>;
 
+    /// POST /media/v1/projects/{project_id}/videos/{video_id}/poster/frame
+    ///
+    /// Queues a frame grab at timestamp_seconds that replaces the poster once the video  processor completes it. A newer request for the same video supersedes a pending one.
+    async fn set_video_poster_from_frame(&self,  params: SetVideoPosterFromFrameParams ) -> Result<models::VideosV1PosterFrameRequest, Error<SetVideoPosterFromFrameError>>;
+
     /// PATCH /media/v1/projects/{project_id}/videos/{video_id}/visibility
     ///
     /// 
@@ -101,6 +106,14 @@ pub struct ListVideosParams {
 pub struct RenewVideoUploadParams {
     pub project_id: String,
     pub video_id: String
+}
+
+/// struct for passing parameters to the method [`VideosApi::set_video_poster_from_frame`]
+#[derive(Clone, Debug, ::bon::Builder)]
+pub struct SetVideoPosterFromFrameParams {
+    pub project_id: String,
+    pub video_id: String,
+    pub set_video_poster_from_frame_request: models::SetVideoPosterFromFrameRequest
 }
 
 /// struct for passing parameters to the method [`VideosApi::update_video_visibility`]
@@ -409,6 +422,64 @@ impl VideosApi for VideosApiClient {
         }
     }
 
+    /// Queues a frame grab at timestamp_seconds that replaces the poster once the video  processor completes it. A newer request for the same video supersedes a pending one.
+    async fn set_video_poster_from_frame(&self,  params: SetVideoPosterFromFrameParams ) -> Result<models::VideosV1PosterFrameRequest, Error<SetVideoPosterFromFrameError>> {
+        
+        let SetVideoPosterFromFrameParams {
+            project_id,
+            video_id,
+            set_video_poster_from_frame_request,
+        } = params;
+        
+
+        let local_var_configuration = &self.configuration;
+
+        let local_var_client = &local_var_configuration.client;
+
+        let local_var_uri_str = format!("{}/media/v1/projects/{project_id}/videos/{video_id}/poster/frame", local_var_configuration.base_path, project_id=crate::apis::urlencode(project_id), video_id=crate::apis::urlencode(video_id));
+        let mut local_var_req_builder = local_var_client.request(reqwest::Method::POST, local_var_uri_str.as_str());
+
+        if let Some(ref local_var_user_agent) = local_var_configuration.user_agent {
+            local_var_req_builder = local_var_req_builder.header(reqwest::header::USER_AGENT, local_var_user_agent.clone());
+        }
+        if let Some(ref local_var_apikey) = local_var_configuration.api_key {
+            let local_var_key = local_var_apikey.key.clone();
+            let local_var_value = match local_var_apikey.prefix {
+                Some(ref local_var_prefix) => format!("{} {}", local_var_prefix, local_var_key),
+                None => local_var_key,
+            };
+            local_var_req_builder = local_var_req_builder.header("X-API-Key", local_var_value);
+        };
+        if let Some(ref local_var_token) = local_var_configuration.bearer_access_token {
+            local_var_req_builder = local_var_req_builder.bearer_auth(local_var_token.to_owned());
+        };
+        local_var_req_builder = local_var_req_builder.json(&set_video_poster_from_frame_request);
+
+        let local_var_req = local_var_req_builder.build()?;
+        let local_var_resp = local_var_client.execute(local_var_req).await?;
+
+        let local_var_status = local_var_resp.status();
+        let local_var_content_type = local_var_resp
+            .headers()
+            .get("content-type")
+            .and_then(|v| v.to_str().ok())
+            .unwrap_or("application/octet-stream");
+        let local_var_content_type = super::ContentType::from(local_var_content_type);
+        let local_var_content = local_var_resp.text().await?;
+
+        if !local_var_status.is_client_error() && !local_var_status.is_server_error() {
+            match local_var_content_type {
+                ContentType::Json => serde_json::from_str(&local_var_content).map_err(Error::from),
+                ContentType::Text => return Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::VideosV1PosterFrameRequest`"))),
+                ContentType::Unsupported(local_var_unknown_type) => return Err(Error::from(serde_json::Error::custom(format!("Received `{local_var_unknown_type}` content type response that cannot be converted to `models::VideosV1PosterFrameRequest`")))),
+            }
+        } else {
+            let local_var_entity: Option<SetVideoPosterFromFrameError> = serde_json::from_str(&local_var_content).ok();
+            let local_var_error = ResponseContent { status: local_var_status, content: local_var_content, entity: local_var_entity };
+            Err(Error::ResponseError(local_var_error))
+        }
+    }
+
     async fn update_video_visibility(&self,  params: UpdateVideoVisibilityParams ) -> Result<models::VideosV1UpdateVideoVisibilityResponse, Error<UpdateVideoVisibilityError>> {
         
         let UpdateVideoVisibilityParams {
@@ -504,6 +575,14 @@ pub enum ListVideosError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum RenewVideoUploadError {
+    DefaultResponse(models::Error),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`VideosApi::set_video_poster_from_frame`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum SetVideoPosterFromFrameError {
     DefaultResponse(models::Error),
     UnknownValue(serde_json::Value),
 }

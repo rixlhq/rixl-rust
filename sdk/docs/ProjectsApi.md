@@ -13,6 +13,7 @@ Method | HTTP request | Description
 [**set_custom_domain**](ProjectsApi.md#set_custom_domain) | **PUT** /organizations/{org_id}/projects/v1/{project_id}/custom-domain | SetCustomDomain
 [**update_project_name**](ProjectsApi.md#update_project_name) | **PATCH** /organizations/{org_id}/projects/v1/{project_id}/name | UpdateProjectName
 [**update_video_quality**](ProjectsApi.md#update_video_quality) | **PATCH** /organizations/{org_id}/projects/v1/{project_id}/video-quality | UpdateVideoQuality
+[**verify_custom_domain**](ProjectsApi.md#verify_custom_domain) | **POST** /organizations/{org_id}/projects/v1/{project_id}/custom-domain/verify | VerifyCustomDomain
 
 
 
@@ -275,6 +276,37 @@ Name | Type | Description  | Required | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## verify_custom_domain
+
+> models::ProjectV1Project verify_custom_domain(org_id, project_id)
+VerifyCustomDomain
+
+Checks the DNS TXT ownership record now instead of waiting for the next scheduled check.  A failed claim is renewed with the same token.
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**org_id** | **String** |  | [required] |
+**project_id** | **String** |  | [required] |
+
+### Return type
+
+[**models::ProjectV1Project**](project.v1.Project.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
