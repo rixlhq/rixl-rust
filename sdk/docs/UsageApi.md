@@ -8,6 +8,7 @@ Method | HTTP request | Description
 [**get_bandwidth_usage_history**](UsageApi.md#get_bandwidth_usage_history) | **GET** /billing/v1/bandwidth-usage/history | GetBandwidthUsageHistory
 [**get_storage_usage**](UsageApi.md#get_storage_usage) | **GET** /billing/v1/storage-usage | GetStorageUsage
 [**get_storage_usage_history**](UsageApi.md#get_storage_usage_history) | **GET** /billing/v1/storage-usage/history | GetStorageUsageHistory
+[**get_usage_status**](UsageApi.md#get_usage_status) | **GET** /billing/v1/usage-status | GetUsageStatus
 [**refresh_bandwidth_usage**](UsageApi.md#refresh_bandwidth_usage) | **POST** /billing/v1/bandwidth-usage/refresh | RefreshBandwidthUsage
 [**refresh_storage_usage**](UsageApi.md#refresh_storage_usage) | **POST** /billing/v1/storage-usage/refresh | RefreshStorageUsage
 
@@ -114,6 +115,34 @@ Name | Type | Description  | Required | Notes
 ### Return type
 
 [**models::BillingV1GetStorageUsageHistoryResponse**](billing.v1.GetStorageUsageHistoryResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth), [Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_usage_status
+
+> models::BillingV1UsageStatus get_usage_status(org_id)
+GetUsageStatus
+
+### Parameters
+
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**org_id** | Option<**String**> |  |  |
+
+### Return type
+
+[**models::BillingV1UsageStatus**](billing.v1.UsageStatus.md)
 
 ### Authorization
 
