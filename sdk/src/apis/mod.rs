@@ -113,6 +113,7 @@ impl From<&str> for ContentType {
 
 pub mod api_keys_api;
 pub mod access_policies_api;
+pub mod activity_api;
 pub mod audio_tracks_api;
 pub mod batch_uploads_api;
 pub mod blog_api;
@@ -163,6 +164,7 @@ use std::sync::Arc;
 pub trait Api {
     fn api_keys_api(&self) -> &dyn api_keys_api::ApiKeysApi;
     fn access_policies_api(&self) -> &dyn access_policies_api::AccessPoliciesApi;
+    fn activity_api(&self) -> &dyn activity_api::ActivityApi;
     fn audio_tracks_api(&self) -> &dyn audio_tracks_api::AudioTracksApi;
     fn batch_uploads_api(&self) -> &dyn batch_uploads_api::BatchUploadsApi;
     fn blog_api(&self) -> &dyn blog_api::BlogApi;
@@ -210,6 +212,7 @@ pub trait Api {
 pub struct ApiClient {
     api_keys_api: Box<dyn api_keys_api::ApiKeysApi>,
     access_policies_api: Box<dyn access_policies_api::AccessPoliciesApi>,
+    activity_api: Box<dyn activity_api::ActivityApi>,
     audio_tracks_api: Box<dyn audio_tracks_api::AudioTracksApi>,
     batch_uploads_api: Box<dyn batch_uploads_api::BatchUploadsApi>,
     blog_api: Box<dyn blog_api::BlogApi>,
@@ -259,6 +262,7 @@ impl ApiClient {
         Self {
             api_keys_api: Box::new(api_keys_api::ApiKeysApiClient::new(configuration.clone())),
             access_policies_api: Box::new(access_policies_api::AccessPoliciesApiClient::new(configuration.clone())),
+            activity_api: Box::new(activity_api::ActivityApiClient::new(configuration.clone())),
             audio_tracks_api: Box::new(audio_tracks_api::AudioTracksApiClient::new(configuration.clone())),
             batch_uploads_api: Box::new(batch_uploads_api::BatchUploadsApiClient::new(configuration.clone())),
             blog_api: Box::new(blog_api::BlogApiClient::new(configuration.clone())),
@@ -311,6 +315,9 @@ impl Api for ApiClient {
     }
     fn access_policies_api(&self) -> &dyn access_policies_api::AccessPoliciesApi {
         self.access_policies_api.as_ref()
+    }
+    fn activity_api(&self) -> &dyn activity_api::ActivityApi {
+        self.activity_api.as_ref()
     }
     fn audio_tracks_api(&self) -> &dyn audio_tracks_api::AudioTracksApi {
         self.audio_tracks_api.as_ref()

@@ -1,3 +1,9 @@
+pub mod activity_v1_activity_record;
+pub use self::activity_v1_activity_record::ActivityV1ActivityRecord;
+pub mod activity_v1_list_activity_request;
+pub use self::activity_v1_list_activity_request::ActivityV1ListActivityRequest;
+pub mod activity_v1_list_activity_response;
+pub use self::activity_v1_list_activity_response::ActivityV1ListActivityResponse;
 pub mod add_ticket_message_request;
 pub use self::add_ticket_message_request::AddTicketMessageRequest;
 pub mod analytics_v1_analytics_event;
