@@ -5,7 +5,7 @@ useSingleRequestParameter: true
 useBonBuilder: true
 topLevelApiClient: true
 licenseInfo: MIT
-infoEmail: Max Sosnovsky <maksim@rixl.com>
+infoEmail: Max Sosnovsky <max@rixl.com>
 appDescription: Official Rust SDK for the Rixl API platform
 repositoryUrl: https://github.com/rixlhq/rixl-rust
 homePageUrl: https://rixl.com
