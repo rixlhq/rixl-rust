@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ApikeysV1RotateApiKeyRequest : An empty body replaces the secret immediately and every earlier secret stops  working. overlap_seconds stages the rotation instead: the current secret keeps  working until the deadline, and staging again while an overlap is active fails.  replace_pending reissues the new secret during an active overlap without  moving or extending the previous secret's deadline. rotate_api_key.single_mode // overlap_seconds and replace_pending are mutually exclusive 
+/// ApikeysV1RotateApiKeyRequest : An empty body replaces the secret immediately and every earlier secret stops  working. overlap_seconds stages the rotation instead: the current secret keeps  working until the deadline, and staging again while an overlap is active fails.  replace_pending reissues the new secret during an active overlap without  moving or extending the previous secret's deadline. overlap_seconds and replace_pending are mutually exclusive 
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ApikeysV1RotateApiKeyRequest {
     #[serde(rename = "org_id", skip_serializing_if = "Option::is_none")]
@@ -27,7 +27,7 @@ pub struct ApikeysV1RotateApiKeyRequest {
 }
 
 impl ApikeysV1RotateApiKeyRequest {
-    /// An empty body replaces the secret immediately and every earlier secret stops  working. overlap_seconds stages the rotation instead: the current secret keeps  working until the deadline, and staging again while an overlap is active fails.  replace_pending reissues the new secret during an active overlap without  moving or extending the previous secret's deadline. rotate_api_key.single_mode // overlap_seconds and replace_pending are mutually exclusive 
+    /// An empty body replaces the secret immediately and every earlier secret stops  working. overlap_seconds stages the rotation instead: the current secret keeps  working until the deadline, and staging again while an overlap is active fails.  replace_pending reissues the new secret during an active overlap without  moving or extending the previous secret's deadline. overlap_seconds and replace_pending are mutually exclusive 
     pub fn new(key_id: String) -> ApikeysV1RotateApiKeyRequest {
         ApikeysV1RotateApiKeyRequest {
             org_id: None,
